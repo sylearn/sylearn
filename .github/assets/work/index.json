@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T10:00:58.965700+08:00",
+  "generated_at": "2026-11-29T19:49:45.146995+08:00",
   "repos": [
     {
       "accent": "#0A84FF",
@@ -11,15 +11,15 @@
       "language": "Swift",
       "name": "AIUsage",
       "owner": "sylearn",
-      "pushed_at": "2026-11-28T11:10:29Z",
+      "pushed_at": "2026-11-29T08:23:43Z",
       "source": "live",
-      "stargazers_count": 748,
+      "stargazers_count": 749,
       "topics": [
         "ai",
         "dashboard",
         "usage"
       ],
-      "updated_at": "2026-11-28T06:21:48Z"
+      "updated_at": "2026-11-29T11:21:03Z"
     },
     {
       "accent": "#0A84FF",
