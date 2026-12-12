@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-11T17:09:54.695846+08:00",
+  "generated_at": "2026-12-12T10:24:06.565337+08:00",
   "repos": [
     {
       "accent": "#0A84FF",
       "archived": false,
       "description": "One dashboard to manage all your AI subscriptions — track quotas, costs, accounts, Claude Code proxy, and Codex proxy in one place.",
-      "forks_count": 59,
+      "forks_count": 58,
       "full_name": "sylearn/AIUsage",
       "html_url": "https://github.com/sylearn/AIUsage",
       "language": "Swift",
@@ -13,13 +13,13 @@
       "owner": "sylearn",
       "pushed_at": "2026-12-09T06:51:50Z",
       "source": "live",
-      "stargazers_count": 751,
+      "stargazers_count": 750,
       "topics": [
         "ai",
         "dashboard",
         "usage"
       ],
-      "updated_at": "2026-12-11T05:12:52Z"
+      "updated_at": "2026-12-11T18:00:23Z"
     },
     {
       "accent": "#0A84FF",
