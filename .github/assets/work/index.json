@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T03:25:08.365722+08:00",
+  "generated_at": "2026-12-17T09:45:48.302610+08:00",
   "repos": [
     {
       "accent": "#0A84FF",
@@ -13,13 +13,13 @@
       "owner": "sylearn",
       "pushed_at": "2026-12-14T08:48:54Z",
       "source": "live",
-      "stargazers_count": 768,
+      "stargazers_count": 767,
       "topics": [
         "ai",
         "dashboard",
         "usage"
       ],
-      "updated_at": "2026-12-15T05:18:42Z"
+      "updated_at": "2026-12-17T00:55:49Z"
     },
     {
       "accent": "#0A84FF",
