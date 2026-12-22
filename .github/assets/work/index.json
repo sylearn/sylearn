@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T14:38:09.325702+08:00",
+  "generated_at": "2026-12-23T00:41:25.598995+08:00",
   "repos": [
     {
       "accent": "#0A84FF",
@@ -12,7 +12,7 @@
       "name": "AIUsage",
       "owner": "sylearn",
       "pushed_at": "2026-12-14T08:48:54Z",
-      "source": "live",
+      "source": "cached",
       "stargazers_count": 766,
       "topics": [
         "ai",
@@ -32,7 +32,7 @@
       "name": "AICode",
       "owner": "sylearn",
       "pushed_at": "2026-05-13T09:45:36Z",
-      "source": "live",
+      "source": "cached",
       "stargazers_count": 255,
       "topics": [
         "ai",
