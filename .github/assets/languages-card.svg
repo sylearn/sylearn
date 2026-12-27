@@ -1,0 +1,35 @@
+<svg width="420" height="236" viewBox="0 0 420 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Languages by code size</title>
+  <desc id="desc">Swift 75.1%, Python 19.2%, Rust 2.4%, Shell 1.3%, Vue 0.8%, TypeScript 0.4%</desc>
+  <defs>
+    <radialGradient id="languages" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(380 20) rotate(140) scale(230 160)">
+      <stop stop-color="#FF9F0A" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FF9F0A" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="419" height="235" rx="14" fill="#0A0A0A" stroke="#1C1C1E"/>
+  <rect x="0.5" y="0.5" width="419" height="235" rx="14" fill="url(#languages)"/>
+  <text x="26" y="35" class="mono" font-size="10" fill="#86868B" letter-spacing="1.4">LANGUAGES BY CODE SIZE</text>
+  <text x="26" y="68" class="sans" font-size="13" fill="#F5F5F7">Swift</text>
+  <rect x="146" y="61" width="190.0" height="6" rx="3.0" fill="#FF9F0A"/>
+  <text x="394" y="68" text-anchor="end" class="sans" font-size="13" fill="#A1A1A6">75.1%</text>
+  <text x="26" y="96" class="sans" font-size="13" fill="#F5F5F7">Python</text>
+  <rect x="146" y="89" width="48.5" height="6" rx="3.0" fill="#FF9F0A"/>
+  <text x="394" y="96" text-anchor="end" class="sans" font-size="13" fill="#A1A1A6">19.2%</text>
+  <text x="26" y="124" class="sans" font-size="13" fill="#F5F5F7">Rust</text>
+  <rect x="146" y="117" width="6.1" height="6" rx="3.0" fill="#FF9F0A"/>
+  <text x="394" y="124" text-anchor="end" class="sans" font-size="13" fill="#A1A1A6">2.4%</text>
+  <text x="26" y="152" class="sans" font-size="13" fill="#F5F5F7">Shell</text>
+  <rect x="146" y="145" width="3.3" height="6" rx="1.6" fill="#FF9F0A"/>
+  <text x="394" y="152" text-anchor="end" class="sans" font-size="13" fill="#A1A1A6">1.3%</text>
+  <text x="26" y="180" class="sans" font-size="13" fill="#F5F5F7">Vue</text>
+  <rect x="146" y="173" width="3.0" height="6" rx="1.5" fill="#FF9F0A"/>
+  <text x="394" y="180" text-anchor="end" class="sans" font-size="13" fill="#A1A1A6">0.8%</text>
+  <text x="26" y="208" class="sans" font-size="13" fill="#F5F5F7">TypeScript</text>
+  <rect x="146" y="201" width="3.0" height="6" rx="1.5" fill="#FF9F0A"/>
+  <text x="394" y="208" text-anchor="end" class="sans" font-size="13" fill="#A1A1A6">0.4%</text>
+</svg>
