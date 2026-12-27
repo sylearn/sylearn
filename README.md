@@ -64,6 +64,31 @@
 
 <table width="100%" align="center" border="0">
   <tr>
+    <td>
+      <p>
+        <a href="https://github.com/v03413/BEpusdt"><b>v03413 / BEpusdt</b></a> &nbsp;
+        <a href="https://github.com/v03413/BEpusdt/pulls?q=is%3Apr+author%3Asylearn+is%3Amerged"><img alt="merged pull requests" src="https://img.shields.io/github/issues-search/v03413/BEpusdt?query=is%3Apr%20author%3Asylearn%20is%3Amerged&style=flat-square&label=my%20merged%20PRs&labelColor=0A0A0A&color=30D158"/></a>
+        <a href="https://github.com/v03413/BEpusdt/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/v03413/BEpusdt?style=flat-square&label=stars&labelColor=0A0A0A&color=1C1C1E"/></a>
+      </p>
+      <p>Self-hosted crypto payment gateway in Go. I work on payment detection, mostly for Solana:</p>
+      <ul>
+        <li><b>Fewer missed payments</b> · retry failed blocks and catch up instead of skipping slots
+          (<a href="https://github.com/v03413/BEpusdt/pull/233">#233</a>,
+          <a href="https://github.com/v03413/BEpusdt/pull/238">#238</a>)</li>
+        <li><b>Correct confirmations</b> · count from the signature status and ignore transactions that failed on chain
+          (<a href="https://github.com/v03413/BEpusdt/pull/236">#236</a>,
+          <a href="https://github.com/v03413/BEpusdt/pull/239">#239</a>)</li>
+        <li><b>Late payments recovered</b> · reconcile expired orders against token account history
+          (<a href="https://github.com/v03413/BEpusdt/pull/242">#242</a>)</li>
+        <li><b>Right order, right payment</b> · stop concurrent orders from claiming each other's payment
+          (<a href="https://github.com/v03413/BEpusdt/pull/248">#248</a>)</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<table width="100%" align="center" border="0">
+  <tr>
     <td width="25%" align="center">
       <a href="https://github.com/Significant-Gravitas/AutoGPT/pull/7110">
         <img alt="AutoGPT #7110" src="https://img.shields.io/github/pulls/detail/state/Significant-Gravitas/AutoGPT/7110?style=flat-square&label=AutoGPT&labelColor=0A0A0A&color=30D158"/>
@@ -80,8 +105,8 @@
       </a>
     </td>
     <td width="25%" align="center">
-      <a href="https://github.com/nguyenphutrong/quotio/pull/11">
-        <img alt="quotio #11" src="https://img.shields.io/github/pulls/detail/state/nguyenphutrong/quotio/11?style=flat-square&label=quotio&labelColor=0A0A0A&color=30D158"/>
+      <a href="https://github.com/nguyenphutrong/quotio/pull/35">
+        <img alt="quotio #35" src="https://img.shields.io/github/pulls/detail/state/nguyenphutrong/quotio/35?style=flat-square&label=quotio&labelColor=0A0A0A&color=30D158"/>
       </a>
     </td>
   </tr>
