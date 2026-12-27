@@ -42,6 +42,9 @@ jobs:
         run: |
           test -s .github/assets/hero-card.svg
           test -s .github/assets/oss-card.svg
+          for card in overview languages pulse; do
+            python3 -c "import sys, xml.dom.minidom as m; m.parse(sys.argv[1])" ".github/assets/${card}-card.svg"
+          done
           test -s .github/assets/work/index.json
           python3 -m json.tool .github/assets/work/index.json > /dev/null
           for repo in AIUsage AICode Code-Composer paper_copilot ActionAI mp-search; do

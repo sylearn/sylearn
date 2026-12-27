@@ -9,6 +9,9 @@ voice need human-grade typography that live services cannot provide:
   3. oss-card.svg        — external open-source contributions
                            (merged PRs into other people's repositories),
                            queried through the GitHub Search API.
+  4. overview-card.svg   — stars, commits, pull requests and issues.
+     languages-card.svg  — code size by language in own public repositories.
+     pulse-card.svg      — contributions over the past year.
 
 Generated assets are committed into the repository so the README stays
 stable even when third-party image renderers are down or rate-limited.
@@ -127,8 +130,8 @@ FALLBACK_EXTERNAL_MERGES = [
     {
         "repo": "nguyenphutrong/quotio",
         "title": "Add Chinese README",
-        "url": "https://github.com/nguyenphutrong/quotio/pull/11",
-        "number": 11,
+        "url": "https://github.com/nguyenphutrong/quotio/pull/35",
+        "number": 35,
     },
 ]
 
@@ -538,6 +541,209 @@ def oss_svg(data: dict) -> str:
 """
 
 
+STATS_QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    pullRequests { totalCount }
+    merged: pullRequests(states: MERGED) { totalCount }
+    issues { totalCount }
+    contributionsCollection {
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { date contributionCount } }
+      }
+    }
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC,
+                 orderBy: {field: STARGAZERS, direction: DESC}) {
+      nodes {
+        stargazerCount
+        languages(first: 20, orderBy: {field: SIZE, direction: DESC}) {
+          edges { size node { name } }
+        }
+      }
+    }
+  }
+}
+"""
+# Markup and build files say little about what someone writes.
+HIDDEN_LANGUAGES = {"HTML", "Makefile"}
+
+
+def fetch_stats() -> dict:
+    """Raises when GitHub can't answer, so the caller keeps the last good cards."""
+    request = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": STATS_QUERY, "variables": {"login": USERNAME}}).encode(),
+        headers={**headers(), "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        payload = json.load(response)
+    if payload.get("errors"):
+        raise RuntimeError(payload["errors"])
+    user = payload["data"]["user"]
+    repos = user["repositories"]["nodes"]
+    calendar = user["contributionsCollection"]["contributionCalendar"]
+
+    sizes: dict[str, int] = {}
+    for repo in repos:
+        for edge in repo["languages"]["edges"]:
+            name = edge["node"]["name"]
+            if name not in HIDDEN_LANGUAGES:
+                sizes[name] = sizes.get(name, 0) + edge["size"]
+
+    commits = fetch_json(
+        f"https://api.github.com/search/commits?q=author:{USERNAME}&per_page=1"
+    )["total_count"]
+    return {
+        "stars": sum(repo["stargazerCount"] for repo in repos),
+        "commits": commits,
+        "pull_requests": user["pullRequests"]["totalCount"],
+        "merged": user["merged"]["totalCount"],
+        "issues": user["issues"]["totalCount"],
+        "languages": sorted(sizes.items(), key=lambda item: -item[1]),
+        "contributions": calendar["totalContributions"],
+        "days": [
+            (day["date"], day["contributionCount"])
+            for week in calendar["weeks"]
+            for day in week["contributionDays"]
+        ],
+    }
+
+
+CARD_STYLE = """<style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>"""
+
+
+def small_card(name: str, title: str, desc: str, accent: str, body: str) -> str:
+    """Half-width card, drawn at roughly the size GitHub shows it."""
+    return f"""<svg width="420" height="236" viewBox="0 0 420 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">{xml(title)}</title>
+  <desc id="desc">{xml(desc)}</desc>
+  <defs>
+    <radialGradient id="{name}" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(380 20) rotate(140) scale(230 160)">
+      <stop stop-color="{accent}" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+    {CARD_STYLE}
+  </defs>
+  <rect x="0.5" y="0.5" width="419" height="235" rx="14" fill="#0A0A0A" stroke="#1C1C1E"/>
+  <rect x="0.5" y="0.5" width="419" height="235" rx="14" fill="url(#{name})"/>
+  <text x="26" y="35" class="mono" font-size="10" fill="#86868B" letter-spacing="1.4">{xml(title.upper())}</text>
+{body}
+</svg>
+"""
+
+
+def overview_svg(stats: dict) -> str:
+    rows = [
+        ("Stars", stats["stars"], ""),
+        ("Commits", stats["commits"], ""),
+        ("Pull requests", stats["pull_requests"], f"{stats['merged']:,} merged"),
+        ("Issues", stats["issues"], ""),
+    ]
+    body = []
+    for index, (label, value, note) in enumerate(rows):
+        x, y = 26 + index % 2 * 192, 92 + index // 2 * 84
+        extra = (
+            f'<tspan dx="8" font-size="12" font-weight="400" fill="#86868B" letter-spacing="0">{xml(note)}</tspan>'
+            if note
+            else ""
+        )
+        body.append(
+            f'  <text x="{x}" y="{y}" class="sans" font-size="34" font-weight="300" fill="#F5F5F7" letter-spacing="-1">{value:,}{extra}</text>\n'
+            f'  <text x="{x}" y="{y + 22}" class="sans" font-size="13" fill="#A1A1A6">{xml(label)}</text>'
+        )
+    desc = ", ".join(f"{label}: {value:,}" for label, value, _ in rows)
+    return small_card("overview", "On GitHub", desc, "#0A84FF", "\n".join(body))
+
+
+def languages_svg(stats: dict) -> str:
+    total = sum(size for _, size in stats["languages"])
+    shown = [(name, size / total) for name, size in stats["languages"][:6]]
+    # One hue: the bars compare size, and the names carry identity.
+    widest = shown[0][1]
+    body = []
+    for index, (name, share) in enumerate(shown):
+        y = 64 + index * 28
+        width = max(3, 190 * share / widest)
+        percent = f"{share:.1%}" if share >= 0.001 else "<0.1%"
+        body.append(
+            f'  <text x="26" y="{y + 4}" class="sans" font-size="13" fill="#F5F5F7">{xml(short_text(name, 18))}</text>\n'
+            f'  <rect x="146" y="{y - 3}" width="{width:.1f}" height="6" rx="{min(3, width / 2):.1f}" fill="#FF9F0A"/>\n'
+            f'  <text x="394" y="{y + 4}" text-anchor="end" class="sans" font-size="13" fill="#A1A1A6">{xml(percent)}</text>'
+        )
+    desc = ", ".join(f"{name} {share:.1%}" for name, share in shown)
+    return small_card("languages", "Languages by code size", desc, "#FF9F0A", "\n".join(body))
+
+
+def pulse_svg(stats: dict) -> str:
+    # Rolling 7-day sums that end today: a calendar week in progress would look like a drop.
+    days = stats["days"][-364:]
+    weeks = [days[index:index + 7] for index in range(0, len(days), 7)]
+    totals = [sum(count for _, count in week) for week in weeks]
+    left, right, top, bottom = 80, 1120, 120, 270
+    peak = max(max(totals), 1)
+    step = (right - left) / (len(totals) - 1)
+    points = [(left + index * step, bottom - (bottom - top) * total / peak) for index, total in enumerate(totals)]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+
+    months, last_x = [], -100.0
+    previous = weeks[0][0][0][:7]
+    for index, week in enumerate(weeks):
+        month = week[-1][0][:7]
+        if month != previous and points[index][0] - last_x > 60 and points[index][0] < right - 20:
+            last_x = points[index][0]
+            label = dt.date.fromisoformat(f"{month}-01").strftime("%b")
+            months.append(
+                f'  <text x="{last_x:.1f}" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">{label}</text>'
+            )
+        previous = month
+
+    best = totals.index(max(totals))
+    best_x, best_y = points[best]
+    anchor = "start" if best_x < left + 90 else "end" if best_x > right - 90 else "middle"
+    when = dt.date.fromisoformat(weeks[best][0][0])
+    active = sum(1 for _, count in days if count)
+    return f"""<svg width="1200" height="330" viewBox="0 0 1200 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Contributions in the past year</title>
+  <desc id="desc">{stats['contributions']:,} contributions on {active} active days. Busiest 7 days: {totals[best]:,}, from {when:%b} {when.day}.</desc>
+  <defs>
+    <linearGradient id="area" x1="0" y1="{top}" x2="0" y2="{bottom}" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A84FF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#0A84FF" stop-opacity="0.02"/>
+    </linearGradient>
+    {CARD_STYLE}
+  </defs>
+  <rect width="1200" height="330" rx="24" fill="#0A0A0A"/>
+  <text x="80" y="66" class="sans" font-size="26" font-weight="300" fill="#F5F5F7" letter-spacing="-0.6">{stats['contributions']:,}<tspan dx="10" font-size="15" font-weight="400" fill="#A1A1A6" letter-spacing="0">contributions in the past year</tspan></text>
+  <text x="1120" y="66" text-anchor="end" class="sans" font-size="15" fill="#A1A1A6">{active} active days</text>
+  <line x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}" stroke="#2C2C2E"/>
+  <polygon points="{left},{bottom} {line} {right},{bottom}" fill="url(#area)"/>
+  <polyline points="{line}" stroke="#0A84FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="{best_x:.1f}" cy="{best_y:.1f}" r="5" fill="#0A84FF" stroke="#0A0A0A" stroke-width="2"/>
+  <text x="{best_x:.1f}" y="{best_y - 14:.1f}" text-anchor="{anchor}" class="sans" font-size="14" fill="#F5F5F7">{totals[best]:,} in 7 days</text>
+{chr(10).join(months)}
+</svg>
+"""
+
+
+def write_stats_cards() -> None:
+    try:
+        stats = fetch_stats()
+        cards = {
+            "overview-card.svg": overview_svg(stats),
+            "languages-card.svg": languages_svg(stats),
+            "pulse-card.svg": pulse_svg(stats),
+        }
+    except Exception as error:
+        print(f"Kept the previous stats cards: {error}")
+        return
+    for name, content in cards.items():
+        write_asset(name, content)
+
+
 def write_asset(filename: str, content: str) -> None:
     path = ASSET_DIR / filename
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -568,6 +774,7 @@ def main() -> None:
     for repo in work_repos:
         write_asset(f"work/{slug(repo['name'])}.svg", work_repo_svg(repo, generated_at))
     write_work_index(work_repos, generated_at)
+    write_stats_cards()
     cleanup_legacy_assets()
 
 

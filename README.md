@@ -119,8 +119,8 @@
 <p><sub><code>— 04  ·  STATS</code></sub></p>
 
 <p align="center">
-  <img height="180" src="https://github-readme-stats.vercel.app/api?username=sylearn&show_icons=true&hide_title=true&hide_rank=false&rank_icon=github&count_private=true&include_all_commits=true&bg_color=0A0A0A&title_color=F5F5F7&text_color=C7C7CC&icon_color=0A84FF&border_color=1C1C1E&hide_border=false&border_radius=14&ring_color=0A84FF"/>
-  <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=sylearn&layout=compact&langs_count=8&hide=html,makefile&bg_color=0A0A0A&title_color=F5F5F7&text_color=C7C7CC&border_color=1C1C1E&hide_border=false&border_radius=14"/>
+  <img width="49%" src="./.github/assets/overview-card.svg" alt="Stars, commits, pull requests and issues on GitHub"/>
+  <img width="49%" src="./.github/assets/languages-card.svg" alt="Languages by code size in my public repositories"/>
 </p>
 
 <p align="center">
@@ -133,7 +133,7 @@
 
 <p><sub><code>— 05  ·  PULSE</code></sub></p>
 
-<img width="100%" alt="contribution graph" src="https://github-readme-activity-graph.vercel.app/graph?username=sylearn&custom_title=&bg_color=0A0A0A&color=F5F5F7&line=0A84FF&point=FF9F0A&area=true&area_color=0A84FF&hide_border=false&border_color=1C1C1E&radius=14"/>
+<img width="100%" src="./.github/assets/pulse-card.svg" alt="Contributions over the past year"/>
 
 &nbsp;
 
