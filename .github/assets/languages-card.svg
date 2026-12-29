@@ -18,10 +18,10 @@
   <rect x="146" y="61" width="190.0" height="6" rx="3.0" fill="#FF9F0A"/>
   <text x="394" y="68" text-anchor="end" class="sans" font-size="13" fill="#A1A1A6">75.8%</text>
   <text x="26" y="96" class="sans" font-size="13" fill="#F5F5F7">Python</text>
-  <rect x="146" y="89" width="46.7" height="6" rx="3.0" fill="#FF9F0A"/>
+  <rect x="146" y="89" width="46.5" height="6" rx="3.0" fill="#FF9F0A"/>
   <text x="394" y="96" text-anchor="end" class="sans" font-size="13" fill="#A1A1A6">18.6%</text>
   <text x="26" y="124" class="sans" font-size="13" fill="#F5F5F7">Rust</text>
-  <rect x="146" y="117" width="5.9" height="6" rx="2.9" fill="#FF9F0A"/>
+  <rect x="146" y="117" width="5.8" height="6" rx="2.9" fill="#FF9F0A"/>
   <text x="394" y="124" text-anchor="end" class="sans" font-size="13" fill="#A1A1A6">2.3%</text>
   <text x="26" y="152" class="sans" font-size="13" fill="#F5F5F7">Shell</text>
   <rect x="146" y="145" width="3.2" height="6" rx="1.6" fill="#FF9F0A"/>
