@@ -1,6 +1,6 @@
 <svg width="1200" height="330" viewBox="0 0 1200 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Contributions in the past year</title>
-  <desc id="desc">1,334 contributions on 173 active days. Busiest 7 days: 123, from Apr 15.</desc>
+  <desc id="desc">1,336 contributions on 174 active days. Busiest 7 days: 103, from Apr 16.</desc>
   <defs>
     <linearGradient id="area" x1="0" y1="120" x2="0" y2="270" gradientUnits="userSpaceOnUse">
       <stop stop-color="#0A84FF" stop-opacity="0.32"/>
@@ -12,20 +12,19 @@
     </style>
   </defs>
   <rect width="1200" height="330" rx="24" fill="#0A0A0A"/>
-  <text x="80" y="66" class="sans" font-size="26" font-weight="300" fill="#F5F5F7" letter-spacing="-0.6">1,334<tspan dx="10" font-size="15" font-weight="400" fill="#A1A1A6" letter-spacing="0">contributions in the past year</tspan></text>
-  <text x="1120" y="66" text-anchor="end" class="sans" font-size="15" fill="#A1A1A6">173 active days</text>
+  <text x="80" y="66" class="sans" font-size="26" font-weight="300" fill="#F5F5F7" letter-spacing="-0.6">1,336<tspan dx="10" font-size="15" font-weight="400" fill="#A1A1A6" letter-spacing="0">contributions in the past year</tspan></text>
+  <text x="1120" y="66" text-anchor="end" class="sans" font-size="15" fill="#A1A1A6">174 active days</text>
   <line x1="80" y1="270" x2="1120" y2="270" stroke="#2C2C2E"/>
-  <polygon points="80,270 80.0,268.8 100.4,270.0 120.8,270.0 141.2,270.0 161.6,270.0 182.0,270.0 202.4,270.0 222.7,270.0 243.1,270.0 263.5,270.0 283.9,270.0 304.3,252.9 324.7,268.8 345.1,261.5 365.5,172.4 385.9,120.0 406.3,248.0 426.7,270.0 447.1,260.2 467.5,200.5 487.8,255.4 508.2,221.2 528.6,238.3 549.0,216.3 569.4,198.0 589.8,250.5 610.2,212.7 630.6,194.4 651.0,228.5 671.4,256.6 691.8,259.0 712.2,221.2 732.5,238.3 752.9,267.6 773.3,266.3 793.7,222.4 814.1,244.4 834.5,192.0 854.9,263.9 875.3,235.9 895.7,252.9 916.1,166.3 936.5,235.9 956.9,193.2 977.3,240.7 997.6,221.2 1018.0,217.6 1038.4,234.6 1058.8,232.2 1079.2,212.7 1099.6,267.6 1120.0,238.3 1120,270" fill="url(#area)"/>
-  <polyline points="80.0,268.8 100.4,270.0 120.8,270.0 141.2,270.0 161.6,270.0 182.0,270.0 202.4,270.0 222.7,270.0 243.1,270.0 263.5,270.0 283.9,270.0 304.3,252.9 324.7,268.8 345.1,261.5 365.5,172.4 385.9,120.0 406.3,248.0 426.7,270.0 447.1,260.2 467.5,200.5 487.8,255.4 508.2,221.2 528.6,238.3 549.0,216.3 569.4,198.0 589.8,250.5 610.2,212.7 630.6,194.4 651.0,228.5 671.4,256.6 691.8,259.0 712.2,221.2 732.5,238.3 752.9,267.6 773.3,266.3 793.7,222.4 814.1,244.4 834.5,192.0 854.9,263.9 875.3,235.9 895.7,252.9 916.1,166.3 936.5,235.9 956.9,193.2 977.3,240.7 997.6,221.2 1018.0,217.6 1038.4,234.6 1058.8,232.2 1079.2,212.7 1099.6,267.6 1120.0,238.3" stroke="#0A84FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="80,270 80.0,268.5 100.4,270.0 120.8,270.0 141.2,270.0 161.6,270.0 182.0,270.0 202.4,270.0 222.7,270.0 243.1,270.0 263.5,270.0 283.9,264.2 304.3,255.4 324.7,268.5 345.1,259.8 365.5,124.4 385.9,120.0 406.3,243.8 426.7,270.0 447.1,242.3 467.5,185.5 487.8,270.0 508.2,207.4 528.6,226.3 549.0,187.0 569.4,211.7 589.8,240.9 610.2,197.2 630.6,184.1 651.0,221.9 671.4,258.3 691.8,258.3 712.2,203.0 732.5,240.9 752.9,267.1 773.3,261.3 793.7,208.8 814.1,242.3 834.5,175.3 854.9,268.5 875.3,223.4 895.7,248.2 916.1,144.8 936.5,195.7 956.9,213.2 977.3,243.8 997.6,203.0 1018.0,216.1 1038.4,227.8 1058.8,192.8 1079.2,233.6 1099.6,261.3 1120.0,235.0 1120,270" fill="url(#area)"/>
+  <polyline points="80.0,268.5 100.4,270.0 120.8,270.0 141.2,270.0 161.6,270.0 182.0,270.0 202.4,270.0 222.7,270.0 243.1,270.0 263.5,270.0 283.9,264.2 304.3,255.4 324.7,268.5 345.1,259.8 365.5,124.4 385.9,120.0 406.3,243.8 426.7,270.0 447.1,242.3 467.5,185.5 487.8,270.0 508.2,207.4 528.6,226.3 549.0,187.0 569.4,211.7 589.8,240.9 610.2,197.2 630.6,184.1 651.0,221.9 671.4,258.3 691.8,258.3 712.2,203.0 732.5,240.9 752.9,267.1 773.3,261.3 793.7,208.8 814.1,242.3 834.5,175.3 854.9,268.5 875.3,223.4 895.7,248.2 916.1,144.8 936.5,195.7 956.9,213.2 977.3,243.8 997.6,203.0 1018.0,216.1 1038.4,227.8 1058.8,192.8 1079.2,233.6 1099.6,261.3 1120.0,235.0" stroke="#0A84FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
   <circle cx="385.9" cy="120.0" r="5" fill="#0A84FF" stroke="#0A0A0A" stroke-width="2"/>
-  <text x="385.9" y="106.0" text-anchor="middle" class="sans" font-size="14" fill="#F5F5F7">123 in 7 days</text>
-  <text x="80.0" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">Jan</text>
+  <text x="385.9" y="106.0" text-anchor="middle" class="sans" font-size="14" fill="#F5F5F7">103 in 7 days</text>
   <text x="161.6" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">Feb</text>
   <text x="243.1" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">Mar</text>
-  <text x="345.1" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">Apr</text>
+  <text x="324.7" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">Apr</text>
   <text x="426.7" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">May</text>
   <text x="508.2" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">Jun</text>
-  <text x="610.2" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">Jul</text>
+  <text x="589.8" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">Jul</text>
   <text x="691.8" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">Aug</text>
   <text x="773.3" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">Sep</text>
   <text x="875.3" y="298" text-anchor="middle" class="sans" font-size="13" fill="#86868B">Oct</text>
