@@ -1,6 +1,6 @@
 <svg width="420" height="236" viewBox="0 0 420 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">On GitHub</title>
-  <desc id="desc">Stars: 1,166, Commits: 1,477, Pull requests: 41, Issues: 4</desc>
+  <desc id="desc">Stars: 1,166, Commits: 1,478, Pull requests: 41, Issues: 4</desc>
   <defs>
     <radialGradient id="overview" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(380 20) rotate(140) scale(230 160)">
       <stop stop-color="#0A84FF" stop-opacity="0.18"/>
@@ -16,7 +16,7 @@
   <text x="26" y="35" class="mono" font-size="10" fill="#86868B" letter-spacing="1.4">ON GITHUB</text>
   <text x="26" y="92" class="sans" font-size="34" font-weight="300" fill="#F5F5F7" letter-spacing="-1">1,166</text>
   <text x="26" y="114" class="sans" font-size="13" fill="#A1A1A6">Stars</text>
-  <text x="218" y="92" class="sans" font-size="34" font-weight="300" fill="#F5F5F7" letter-spacing="-1">1,477</text>
+  <text x="218" y="92" class="sans" font-size="34" font-weight="300" fill="#F5F5F7" letter-spacing="-1">1,478</text>
   <text x="218" y="114" class="sans" font-size="13" fill="#A1A1A6">Commits</text>
   <text x="26" y="176" class="sans" font-size="34" font-weight="300" fill="#F5F5F7" letter-spacing="-1">41<tspan dx="8" font-size="12" font-weight="400" fill="#86868B" letter-spacing="0">30 merged</tspan></text>
   <text x="26" y="198" class="sans" font-size="13" fill="#A1A1A6">Pull requests</text>
